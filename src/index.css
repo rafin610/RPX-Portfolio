@@ -1,0 +1,405 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --rpx-ink: #0a0a0a;
+    --rpx-coal: #171717;
+    --rpx-blood: #5b080d;
+    --rpx-crimson: #8f1018;
+    --rpx-ember: #c21b24;
+    --rpx-bone: #f2f0ed;
+    --rpx-ash: #8a847e;
+    --rpx-line: rgba(242, 240, 237, 0.14);
+    --rpx-line-ink: rgba(10, 10, 10, 0.14);
+    color-scheme: light dark;
+  }
+
+  html {
+    background-color: var(--rpx-bone);
+    color: var(--rpx-ink);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--rpx-bone);
+    color: var(--rpx-ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background: var(--rpx-crimson);
+    color: var(--rpx-bone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rpx-ember);
+    outline-offset: 3px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Atmosphere                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  mix-blend-mode: overlay;
+  opacity: 0.07;
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: multiply;
+  opacity: 0.055;
+}
+
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 240, 237, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 240, 237, 0.055) 1px, transparent 1px);
+  background-size: 84px 84px;
+}
+
+.bg-editorial-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(242, 240, 237, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 240, 237, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-editorial-grid-ink {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.07) 1px, transparent 1px);
+  background-size: 84px 84px;
+}
+
+.bg-halftone {
+  background-image: radial-gradient(rgba(242, 240, 237, 0.22) 0.75px, transparent 0.75px);
+  background-size: 9px 9px;
+}
+
+.bg-halftone-ink {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.22) 0.75px, transparent 0.75px);
+  background-size: 9px 9px;
+}
+
+.hero-red-panel {
+  background:
+    radial-gradient(circle at 64% 28%, rgba(194, 27, 36, 0.34), transparent 42%),
+    radial-gradient(circle at 26% 78%, rgba(10, 10, 10, 0.72), transparent 56%),
+    radial-gradient(ellipse at 54% 48%, rgba(143, 16, 24, 0.52), transparent 72%),
+    linear-gradient(156deg, #9c121c 0%, #8f1018 32%, #5b080d 68%, #1d0406 100%);
+}
+
+.about-red-panel {
+  background:
+    radial-gradient(circle at 30% 34%, rgba(194, 27, 36, 0.32), transparent 40%),
+    radial-gradient(circle at 82% 70%, rgba(10, 10, 10, 0.56), transparent 58%),
+    linear-gradient(155deg, #9c121c 0%, #8f1018 34%, #5b080d 74%, #3d0508 100%);
+}
+
+.dark-red-panel {
+  background:
+    radial-gradient(circle at 72% 20%, rgba(194, 27, 36, 0.28), transparent 36%),
+    radial-gradient(circle at 20% 88%, rgba(10, 10, 10, 0.75), transparent 58%),
+    linear-gradient(158deg, #8f1018 0%, #5b080d 54%, #120607 100%);
+}
+
+.oni-smoke-layer {
+  background:
+    radial-gradient(ellipse 60% 45% at 62% 38%, rgba(194, 27, 36, 0.24), transparent 70%),
+    radial-gradient(ellipse 50% 55% at 35% 65%, rgba(10, 10, 10, 0.45), transparent 68%);
+}
+
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    transparent 28%,
+    rgba(10, 10, 10, 0.55) 78%,
+    rgba(10, 10, 10, 0.92) 100%
+  );
+}
+
+.paper-vignette {
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    transparent 30%,
+    rgba(10, 10, 10, 0.08) 100%
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Typography                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.headline-echo {
+  filter: drop-shadow(0 16px 24px rgba(10, 10, 10, 0.22));
+}
+
+.headline-echo-bone {
+  filter: drop-shadow(0 18px 26px rgba(10, 10, 10, 0.45));
+}
+
+.hero-title-ink-shadow {
+  text-shadow:
+    0 14px 28px rgba(10, 10, 10, 0.16),
+    0 2px 0 rgba(10, 10, 10, 0.08);
+}
+
+.hero-title-shadow {
+  text-shadow:
+    5px 5px 0 rgba(91, 8, 13, 0.72),
+    10px 10px 34px rgba(10, 10, 10, 0.65);
+}
+
+.text-outline-bone {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 240, 237, 0.55);
+}
+
+.text-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(10, 10, 10, 0.32);
+}
+
+.text-outline-crimson {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(143, 16, 24, 0.6);
+}
+
+.vertical-jp {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-line:hover,
+.link-line:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Surfaces, Chamfers & 3D Depth                                              */
+/* -------------------------------------------------------------------------- */
+
+.chamfer-band {
+  clip-path: polygon(
+    28px 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    28px 100%,
+    0 calc(100% - 28px),
+    0 28px
+  );
+}
+
+@media (min-width: 1024px) {
+  .chamfer-band {
+    clip-path: polygon(
+      44px 0,
+      calc(100% - 44px) 0,
+      100% 44px,
+      100% calc(100% - 44px),
+      calc(100% - 44px) 100%,
+      44px 100%,
+      0 calc(100% - 44px),
+      0 44px
+    );
+  }
+}
+
+.chamfer-hero-stage {
+  clip-path: polygon(
+    36px 0,
+    calc(100% - 24px) 0,
+    100% 24px,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    24px 100%,
+    0 calc(100% - 24px),
+    0 36px
+  );
+}
+
+.chamfer-card {
+  clip-path: polygon(
+    18px 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0 calc(100% - 18px),
+    0 18px
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+.chamfer-btn {
+  clip-path: polygon(
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px),
+    0 12px
+  );
+}
+
+.chamfer-nav {
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 50%,
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 50%
+  );
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.cut-corner-tr {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+}
+
+.cut-corner-bl {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+}
+
+.angled-left {
+  clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.tick-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(242, 240, 237, 0.4);
+  pointer-events: none;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rpx-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-slow {
+  animation-duration: 46s;
+}
+
+.marquee-track-fast {
+  animation-duration: 24s;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+@keyframes rpx-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #5b080d;
+  border: 2px solid #0a0a0a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8f1018;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Motion preferences                                                         */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
