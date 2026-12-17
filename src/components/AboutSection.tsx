@@ -117,21 +117,21 @@ export function AboutSection() {
                       src={riven.image}
                       alt={`${riven.ign} — ${riven.role}`}
                       loading="lazy"
-                      className="relative z-10 hidden h-[76%] w-auto max-w-[34%] -translate-y-2 object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.58)] sm:-mr-10 sm:block"
+                      className="relative z-10 h-[76%] w-auto max-w-[34%] -translate-y-2 -mr-[8%] object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.58)] sm:-mr-10"
                     />
                     <img
                       data-gsap-y="18"
                       src={farhan.image}
                       alt={`${farhan.ign} — ${farhan.role}`}
                       loading="lazy"
-                      className="relative z-20 h-[94%] w-auto max-w-[68%] object-contain object-bottom drop-shadow-[0_34px_46px_rgba(0,0,0,0.65)] sm:h-[100%] sm:max-w-[54%]"
+                      className="relative z-20 h-[94%] w-auto max-w-[48%] object-contain object-bottom drop-shadow-[0_34px_46px_rgba(0,0,0,0.65)] sm:h-[100%] sm:max-w-[54%]"
                     />
                     <img
                       data-gsap-y="-12"
                       src={safuxo.image}
                       alt={`${safuxo.ign} — ${safuxo.role}`}
                       loading="lazy"
-                      className="relative z-10 hidden h-[74%] w-auto max-w-[34%] -translate-y-2 object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.58)] sm:-ml-10 sm:block"
+                      className="relative z-10 h-[74%] w-auto max-w-[34%] -translate-y-2 -ml-[8%] object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.58)] sm:-ml-10"
                     />
                   </div>
 
